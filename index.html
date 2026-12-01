@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سياسة الخدمة في ZENON</title>
+    <style>
+        :root {
+            --bg-dark: #07030f;
+            --bg-gradient: radial-gradient(circle at top center, #240944 0%, #0d041a 55%, #05010a 100%);
+            --card-bg: rgba(34, 12, 64, 0.45);
+            --card-hover: rgba(54, 18, 102, 0.65);
+            --neon-purple: #b026ff;
+            --light-purple: #e08aff;
+            --border-glow: rgba(176, 38, 255, 0.4);
+            --text-main: #ffffff;
+            --text-muted: #d8c2f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(130px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::before {
+            top: -80px;
+            right: -80px;
+            background: rgba(176, 38, 255, 0.35);
+        }
+
+        body::after {
+            bottom: 10%;
+            left: -80px;
+            background: rgba(114, 9, 183, 0.3);
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 30px;
+            max-width: 800px;
+        }
+
+        .brand-logo {
+            font-size: 1.5rem;
+            color: var(--light-purple);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 12px var(--neon-purple);
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ffffff, #e08aff, #b026ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 25px rgba(176, 38, 255, 0.4);
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1150px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 24px;
+            margin-bottom: 50px;
+        }
+
+        .policy-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 28px 24px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 0 15px rgba(176, 38, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .policy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--neon-purple), var(--light-purple), transparent);
+            opacity: 0.8;
+        }
+
+        .policy-card:hover {
+            transform: translateY(-7px);
+            background: var(--card-hover);
+            border-color: var(--light-purple);
+            box-shadow: 0 12px 40px rgba(176, 38, 255, 0.35), inset 0 0 20px rgba(224, 138, 255, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-icon {
+            font-size: 1.6rem;
+            background: rgba(176, 38, 255, 0.18);
+            border: 1px solid rgba(224, 138, 255, 0.35);
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(176, 38, 255, 0.3);
+        }
+
+        .policy-card h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #f3d6ff;
+            text-shadow: 0 0 10px rgba(176, 38, 255, 0.5);
+        }
+
+        .policy-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.75;
+        }
+
+        .glass-footer {
+            width: 100%;
+            margin-top: auto;
+            padding: 35px 20px 25px;
+            background: rgba(18, 6, 36, 0.7);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid var(--border-glow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            box-shadow: 0 -10px 35px rgba(176, 38, 255, 0.15);
+        }
+
+        .blackhole-section {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            padding: 10px 26px;
+            border-radius: 50px;
+            background: rgba(176, 38, 255, 0.12);
+            border: 1px solid var(--neon-purple);
+            box-shadow: 0 0 20px rgba(176, 38, 255, 0.35);
+            transition: all 0.35s ease;
+        }
+
+        .blackhole-section:hover {
+            transform: scale(1.05);
+            background: rgba(176, 38, 255, 0.25);
+            border-color: var(--light-purple);
+            box-shadow: 0 0 30px rgba(224, 138, 255, 0.65);
+        }
+
+        .blackhole-svg {
+            width: 48px;
+            height: 48px;
+            animation: spinSlow 12s linear infinite;
+            filter: drop-shadow(0 0 8px var(--neon-purple));
+        }
+
+        @keyframes spinSlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .dev-link-text {
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-shadow: 0 0 10px var(--neon-purple);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-logo">𓄂 𝒁𝒆𝒏𝒐𝒏 𓆃</div>
+        <h1>سياسة الخدمة في zenon</h1>
+        <p>نلتزم بأعلى معايير الجودة، الشفافية، والأمان لضمان تجربة برمجية استثنائية</p>
+    </header>
+
+    <main class="container">
+        <div class="policy-card">
+            <div class="card-header">
+                <div class="card-icon">💳</div>
+                <h2>سياسة الدفع</h2>
+            </div>
+            <p>الدفع يكون عن طريق حساب بنكي او محفظة الكترونية او نقداً .<br>حسب ظروف العميل .</p>
+        </div>
+
+        <div class="policy-card">
+            <div class="card-header">
+                <div class="card-icon">🔄</div>
+                <h2>سياسة الارجاع</h2>
+            </div>
+            <p>لا يمكن ارجاع برنامج بعد تشغيله و تسليمه إلا اذا تم اثبات عيوب كبيرة فيه .<br>لكن يمكن التراجع عن الطلب طالما لم يتم التشغيل بعد .</p>
+        </div>
+
+        <div class="policy-card">
+            <div class="card-header">
+                <div class="card-icon">🛠️</div>
+                <h2>الصيانة</h2>
+            </div>
+            <p>يتم صيانة البرنامج طوال الوقت مجاناً بدون أي رسوم .</p>
+        </div>
+
+        <div class="policy-card">
+            <div class="card-header">
+                <div class="card-icon">🛡️</div>
+                <h2>الحماية</h2>
+            </div>
+            <p>تتمتع برامجنا بحماية قوية جداً ضد بوتات الاختراق و الڤيروسات و الهكر .</p>
+        </div>
+
+        <div class="policy-card">
+            <div class="card-header">
+                <div class="card-icon">🤝</div>
+                <h2>الأمانة</h2>
+            </div>
+            <p>لا يقوم المطور بتزوير اي شيء في البرنامج او تعديله الا بطلب مباشر من العميل .</p>
+        </div>
+
+        <div class="policy-card">
+            <div class="card-header">
+                <div class="card-icon">⭐</div>
+                <h2>الموثوقية</h2>
+            </div>
+            <p>إذا حدثت مشاكل شخصية بين العميل و المطور لا يقوم المطور بالتهديد بتعطيل او تخريب البرنامج إطلاقاً .</p>
+        </div>
+
+        <div class="policy-card">
+            <div class="card-header">
+                <div class="card-icon">☁️</div>
+                <h2>التخزين السحابي</h2>
+            </div>
+            <p>يتم تخزين معلومات المستخدمين سحابياً في تخزين امن و محمي 100% و لا يتم تسريب أي معلومات كما يتم دعمها بالتشفير التام .</p>
+        </div>
+    </main>
+
+    <footer class="glass-footer">
+        <a href="https://zenon90.github.io/web" target="_blank" class="blackhole-section">
+            <svg class="blackhole-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="100" cy="100" rx="85" ry="26" fill="none" stroke="#e08aff" stroke-width="3" transform="rotate(-20 100 100)" />
+                <ellipse cx="100" cy="100" rx="70" ry="20" fill="none" stroke="#b026ff" stroke-width="2" transform="rotate(-20 100 100)" />
+                <circle cx="100" cy="100" r="36" fill="#000000" stroke="#d46bff" stroke-width="2.5" />
+            </svg>
+            <span class="dev-link-text">زيارة موقع المطور</span>
+        </a>
+        <div class="copyright">جميع الحقوق محفوظة zenon 90 ®</div>
+    </footer>
+
+</body>
+</html>
